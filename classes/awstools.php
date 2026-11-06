@@ -223,6 +223,7 @@ class awstools {
                 break;
             case 'bahrain':
                 $ret = self::REGION_MES1;
+                break;
             case 'ningxia':
                 $ret = self::REGION_CNNW1;
                 break;

@@ -25,9 +25,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2026102700;
+$plugin->version = 2026110600;
 $plugin->requires = 2023100900; //moodle 4.3
 $plugin->supported = [403, 503]; // Moodle 4.3 to 5.3.
 $plugin->component = 'filter_poodll';
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '3.1.94 (Build 2026102700)';
+$plugin->release = '3.1.95 (Build 2026110600)';
