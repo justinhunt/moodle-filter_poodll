@@ -1,5 +1,8 @@
 Change List
 =========
+Version 3.1.96 (Build 2026122300)
+- Fixed the end of a recording being cut off when the browser was slow to deliver the last of the audio or video
+
 Version 3.1.95 (Build 2026110600)
 - Fixed the Bahrain region being treated as China (Ningxia), which made Bahrain uploads fail
 

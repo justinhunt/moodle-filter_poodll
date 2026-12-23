@@ -165,6 +165,12 @@ define(['jquery',
 
                 };
 
+                // The last chunk arrives after stop() returns. onstop fires once it has been delivered.
+                this.msr.finalising = false;
+                this.mediaRecorder.onstop = function () {
+                    that.msr.finalising = false;
+                };
+
                 this.mediaRecorder.onerror = function (error) {
                     if (error.name === 'InvalidState') {
                         log.debug('The MediaRecorder is not in a state in which the proposed operation is allowed to be executed.');
@@ -223,6 +229,7 @@ define(['jquery',
                 }
 
                 if (this.mediaRecorder.state === 'recording') {
+                    this.msr.finalising = true;
                     this.mediaRecorder.stop();
                 }
             },

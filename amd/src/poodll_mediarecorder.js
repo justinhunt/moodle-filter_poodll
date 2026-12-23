@@ -469,9 +469,20 @@ define(['jquery', 'core/log', 'filter_poodll/utils_amd',
             // pulled down at PHP time ..
             // this is one of those cases where a simple thing is hard ...J 20160919
             if (ip.blobs && ip.blobs.length > 0) {
-                utils.doConcatenateBlobs(ip.blobs, function (concatenatedBlob) {
-                    ip.uploader.uploadBlob(concatenatedBlob, ip.blobs[0].type);
-                });
+                // Keep hold of this recording, and measure real time: timers run slowly in background tabs.
+                var blobs = ip.blobs;
+                var recorder = ip.mediaRecorder;
+                var giveup = Date.now() + 5000;
+                var uploadWhenFinal = function () {
+                    if (recorder && recorder.finalising && Date.now() < giveup) {
+                        setTimeout(uploadWhenFinal, 50);
+                        return;
+                    }
+                    utils.doConcatenateBlobs(blobs, function (concatenatedBlob) {
+                        ip.uploader.uploadBlob(concatenatedBlob, blobs[0].type);
+                    });
+                };
+                uploadWhenFinal();
                 ip.uploaded = true;
                 ip.controlbar.startbutton.attr('disabled', true);
             }// end of if self.blobs
